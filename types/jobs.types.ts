@@ -44,3 +44,11 @@ export type Application = {
   resumeUrl: string;
   jobId: string;
 };
+
+export type JobDetailResponse = {
+  sucess: true;
+  message: string;
+  job: Job;
+};
+
+export type JobCreateResponse = JobDetailResponse;

@@ -11,7 +11,10 @@ export default function Navbar() {
     <nav className="relative">
       {/* Desktop Navigation */}
       <div className="hidden md:flex flex-row gap-8">
-        <Link className="text-muted-foreground font-semibold" href="/">
+        <Link
+          className={`text-muted-foreground font-semibold ${isOpen ? "bg-border-focus" : "bg-transparent"}`}
+          href="/jobs"
+        >
           Explore Jobs
         </Link>
 
@@ -37,8 +40,8 @@ export default function Navbar() {
       {isOpen && (
         <div className="absolute bg-background right-0 top-full mt-3 flex w-52 flex-col gap-2 rounded-lg border  p-4 shadow-lg md:hidden">
           <Link
-            className="text-muted-foreground font-semibold"
-            href="/"
+            className={`text-muted-foreground font-semibold ${isOpen}?bg-border-focus`}
+            href="/jobs"
             onClick={() => setIsOpen(false)}
           >
             Explore Jobs

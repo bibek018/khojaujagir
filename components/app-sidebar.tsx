@@ -15,18 +15,24 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import {
-  TerminalSquareIcon,
   BotIcon,
-  BookOpenIcon,
   Settings2Icon,
   LifeBuoyIcon,
   SendIcon,
+  Search,
+} from "lucide-react";
+import {
+  LayoutDashboard,
+  Compass,
+  BriefcaseBusiness,
+  PlusCircle,
 } from "lucide-react";
 import Image from "next/image";
 import { useAuthStore } from "@/stores/authStore";
 import { User } from "@/types/auth.types";
+import { FaFirstdraft } from "react-icons/fa";
 
-const user:User|null = useAuthStore.getState().user;
+const user: User | null = useAuthStore.getState().user;
 const data = {
   user: {
     name: user?.name,
@@ -36,20 +42,35 @@ const data = {
   navMain: [
     {
       title: "Overview",
-      url: "#",
-      icon: <TerminalSquareIcon />,
+      url: "/dashboard",
+      icon: <LayoutDashboard />,
       isActive: true,
     },
     {
       title: "Explore Jobs",
-      url: "#",
-      icon: <BotIcon />,
+      url: "/dashboard/jobs",
+      icon: <Compass />,
     },
     {
       title: user?.role === "candidate" ? "Applied Jobs" : "Posted Jobs",
       url: "#",
-      icon: <BookOpenIcon />,
+      icon: <BriefcaseBusiness />,
     },
+    ...(user?.role === "employer"
+      ? [
+        {
+          title: "Post a Job",
+          url: "/dashboard/post-job",
+          icon: <PlusCircle />,
+        },
+        {
+          title: "Draft Jobs",
+          url: "#",
+          icon: <FaFirstdraft />,
+        }
+      ]
+      : []),
+
     {
       title: "Settings",
       url: "#",
@@ -71,17 +92,19 @@ const data = {
 };
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
-    <Sidebar variant="inset" {...props}>
+    <Sidebar collapsible="icon" variant="inset" {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<a href="#" />}>
+            <SidebarMenuButton size="lg" render={<a href="/dashboard" />}>
               <div className="flex aspect-square size-8 items-center justify-center rounded-lg ">
-                <Image src={icon} className="size-8" alt="icon"/>
+                <Image src={icon} className="size-8" alt="icon" />
               </div>
-              <div className="grid flex-1 text-left text-sm leading-tight pt-4">
-                <span className="truncate font-bold text-primary ">खोजौ JAGIR</span>
-                <span className="truncate text-xs">
+              <div className="grid flex-2 text-left text-sm pt-4 ">
+                <span className="truncate font-bold text-primary ">
+                  खोजौ JAGIR
+                </span>
+                <span className=" text-xs">
                   {user?.role?.toUpperCase()} DASHBOARD
                 </span>
               </div>

@@ -21,10 +21,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${poppins.variable} ${poppins.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <AuthInitializer>
-          {children}
-        </AuthInitializer>
+      <body className="min-h-screen flex flex-col">
+        <AuthInitializer>{children}</AuthInitializer>
         <Toaster />
       </body>
     </html>
