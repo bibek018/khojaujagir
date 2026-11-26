@@ -20,6 +20,8 @@ export function DashboardHeader() {
     currentPage = "Post a Job";
   } else if (pathname.includes("/draft")) {
     currentPage = "Draft Jobs";
+  } else if (pathname.includes("/posted-jobs")) {
+    currentPage = "Posted Jobs";
   } else if (pathname.includes("/jobs")) {
     currentPage = "Explore Jobs";
   } else if (pathname.includes("/applications") || pathname.includes("/applied")) {

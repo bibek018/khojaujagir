@@ -1,5 +1,7 @@
+"use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Job } from "@/types/jobs.types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,7 +12,6 @@ import {
   Banknote,
   Clock,
   ArrowRight,
-  BriefcaseBusiness,
   SearchX,
 } from "lucide-react";
 
@@ -23,19 +24,26 @@ export const DisplayJobCard = ({
   jobs,
   isLoading = false,
 }: Jobs) => {
+  const pathname = usePathname();
+  const isDashboard = pathname?.startsWith("/dashboard");
+
+  const getDetailHref = (id: string) => (isDashboard ? `/dashboard/jobs/${id}` : `/jobs/${id}`);
+  const getExploreHref = isDashboard ? "/dashboard/jobs" : "/jobs";
+
   const jobList = jobs && jobs.length > 0 ? jobs : [];
 
- // Loading state
+  // Loading state
   if (isLoading) {
-  return (
-    <Card className="flex min-h-75 w-full items-center justify-center rounded-2xl border bg-white p-8">
-      <div className="flex items-center gap-3 text-sm text-muted-foreground">
-        <span className="h-5 w-5 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
-        Finding jobs...
-      </div>
-    </Card>
-  );
-}
+    return (
+      <Card className="flex min-h-75 w-full items-center justify-center rounded-2xl border bg-white p-8">
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
+          Finding jobs...
+        </div>
+      </Card>
+    );
+  }
+
   // Empty State
   if (jobList.length === 0) {
     return (
@@ -49,12 +57,11 @@ export const DisplayJobCard = ({
         </h3>
 
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
-          We couldn't find any job openings at the moment.
-          Don't worry! New opportunities are added regularly.
-          Check back soon.
+          We couldn&apos;t find any job openings matching your criteria.
+          Check back soon or adjust your search filters.
         </p>
 
-        <Link href="/jobs" className="mt-5">
+        <Link href={getExploreHref} className="mt-5">
           <Button
             variant="outline"
             className="rounded-xl border-primary/25 text-primary hover:bg-primary hover:text-primary-foreground"
@@ -73,29 +80,28 @@ export const DisplayJobCard = ({
         const companyName =
           typeof job.postedBy === "object"
             ? (job.postedBy as any)?.profile?.companyName ||
-            (job.postedBy as any)?.name ||
-            "Verified Employer"
+              (job.postedBy as any)?.name ||
+              "Verified Employer"
             : job.postedBy || "Verified Employer";
 
-        const companyInitials = companyName
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map((w: string) => w[0])
-          .join("")
-          .toUpperCase() || "JB";
+        const companyInitials =
+          companyName
+            .trim()
+            .split(/\s+/)
+            .slice(0, 2)
+            .map((w: string) => w[0])
+            .join("")
+            .toUpperCase() || "JB";
 
-        const currencySymbol =
-          job.salary?.currency === "USD" ? "$" : "NPR ";
-
-        const periodStr = job.salary?.period
-          ? `/${job.salary.period}`
-          : "/mo";
+        const currencySymbol = job.salary?.currency === "USD" ? "$" : "NPR ";
+        const periodStr = job.salary?.period ? `/${job.salary.period}` : "/mo";
 
         const salaryText =
           job.salary?.min && job.salary?.max
             ? `${currencySymbol}${job.salary.min.toLocaleString()} - ${job.salary.max.toLocaleString()} ${periodStr}`
             : "Competitive Salary";
+
+        const detailUrl = getDetailHref(job._id);
 
         return (
           <Card
@@ -110,15 +116,15 @@ export const DisplayJobCard = ({
                   </div>
 
                   <div className="flex min-w-0 flex-col">
-                    <h3 className="truncate font-heading text-base font-bold text-neutral-active transition-colors group-hover:text-primary">
-                      {job.title}
-                    </h3>
+                    <Link href={detailUrl} className="group/title block">
+                      <h3 className="truncate font-heading text-base font-bold text-neutral-active transition-colors group-hover/title:text-primary">
+                        {job.title}
+                      </h3>
+                    </Link>
 
                     <div className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                       <Building2 className="h-3.5 w-3.5 shrink-0 text-text-subtle" />
-                      <span className="truncate font-medium">
-                        {companyName}
-                      </span>
+                      <span className="truncate font-medium">{companyName}</span>
                     </div>
                   </div>
                 </div>
@@ -154,7 +160,7 @@ export const DisplayJobCard = ({
                 <span>Posted recently</span>
               </div>
 
-              <Link href={`/jobs/${job._id}`}>
+              <Link href={detailUrl}>
                 <Button
                   variant="outline"
                   size="sm"

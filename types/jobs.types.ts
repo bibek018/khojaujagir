@@ -52,3 +52,9 @@ export type JobDetailResponse = {
 };
 
 export type JobCreateResponse = JobDetailResponse;
+
+export interface MyJobsResponse {
+  success: boolean;
+  message: string;
+  jobs: Job[];
+}

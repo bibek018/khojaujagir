@@ -51,13 +51,18 @@ const data = {
       url: "/dashboard/jobs",
       icon: <Compass />,
     },
-    {
-      title: user?.role === "candidate" ? "Applied Jobs" : "Posted Jobs",
+    ...(user?.role === "candidate" ? [{
+      title: "Applied Jobs",
       url: "#",
       icon: <BriefcaseBusiness />,
-    },
+    }] : []),
     ...(user?.role === "employer"
       ? [
+        {
+          title: "Posted Jobs",
+          url: "/dashboard/posted-jobs",
+          icon: <BriefcaseBusiness />,
+        },
         {
           title: "Post a Job",
           url: "/dashboard/post-job",
@@ -65,7 +70,7 @@ const data = {
         },
         {
           title: "Draft Jobs",
-          url: "#",
+          url: "/dashboard/draft-jobs",
           icon: <FaFirstdraft />,
         }
       ]

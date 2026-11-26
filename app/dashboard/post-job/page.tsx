@@ -218,10 +218,7 @@ export default function PostJobPage() {
         status,
       };
 
-      // TODO: replace with actual API call
-      // await api.post("/jobs/v1", payload);
       const response = await api.post<JobCreateResponse>("/jobs/v1", payload);
-      console.log("Job response:", response);
       toast.success(response.data?.message, {
         id: toastId
       })

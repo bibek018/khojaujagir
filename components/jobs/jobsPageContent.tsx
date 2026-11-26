@@ -2,7 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 
 import { Job } from "@/types/jobs.types";
 import { findLiveJobs } from "@/services/jobs.services";
@@ -41,6 +41,9 @@ const INITIAL_FILTERS: FilterState = {
 export default function JobsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const isDashboard = pathname?.startsWith("/dashboard");
+  const basePath = isDashboard ? "/dashboard/jobs" : "/jobs";
 
   /* ── Read URL on every render (source of truth) ── */
   const keyword = searchParams.get("keyword") ?? "";
@@ -76,9 +79,9 @@ export default function JobsPageContent() {
       });
 
       const query = params.toString();
-      router.push(query ? `/jobs?${query}` : "/jobs");
+      router.push(query ? `${basePath}?${query}` : basePath);
     },
-    [router, searchParams]
+    [router, searchParams, basePath]
   );
 
   /* ── Fetch jobs whenever URL params change ── */
@@ -181,8 +184,8 @@ export default function JobsPageContent() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#faf9ff] py-6 md:py-10">
-      <div className="mx-auto max-w-8xl px-4 sm:px-6 lg:px-8">
+    <div className={isDashboard ? "w-full pb-10" : "min-h-screen bg-[#faf9ff] py-6 md:py-10"}>
+      <div className={isDashboard ? "w-full" : "mx-auto max-w-8xl px-4 sm:px-6 lg:px-8"}>
 
         {/* Mobile Filter Header */}
         <div className="flex items-center justify-between pb-4 lg:hidden">

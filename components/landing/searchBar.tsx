@@ -54,18 +54,16 @@ export const SearchBar = ({
       params.set("location", searchValues.location);
     }
 
-    // Landing page: Navigate to jobs page
-    if (pathname === "/") {
-      const query = params.toString();
-
-      router.push(query ? `/jobs?${query}` : "/jobs");
+    // If onSearch is provided (e.g. inside JobsPageContent), trigger it
+    if (onSearch) {
+      onSearch(searchValues);
       return;
     }
 
-    // Jobs page: Trigger parent's search function
-    if (pathname === "/jobs") {
-      onSearch?.(searchValues);
-    }
+    // Otherwise navigate to the appropriate jobs page (dashboard or public)
+    const query = params.toString();
+    const target = pathname?.startsWith("/dashboard") ? "/dashboard/jobs" : "/jobs";
+    router.push(query ? `${target}?${query}` : target);
   };
 
   return (
